@@ -1,8 +1,7 @@
 import "@jeehoon/theme";
 import { Infra, pretendard } from '@jeehoon/ui';
-import { FALLBACK_THEME, THEME_COOKIE_NAME, parseTheme } from '@jeehoon/utils';
+import { FALLBACK_THEME } from '@jeehoon/utils';
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
 import StandardLayout from '@/shared/layouts/StandardLayout';
 import '@/styles/globals.scss';
 
@@ -25,11 +24,11 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	const gaId = process.env.GTM_ID;
-	// 저장된 테마가 없으면 기본값으로 그리고, <head>의 ThemeScript가 그리기 전에 OS 설정으로 바로잡는다
-	const theme = parseTheme(cookies().get(THEME_COOKIE_NAME)?.value) ?? FALLBACK_THEME;
 
+	// 서버는 쿠키를 읽지 않고 항상 기본 테마로 그린다 — cookies()를 부르면 모든 페이지가 요청마다 렌더링되어 정적 생성이 꺼진다.
+	// 실제 테마(저장된 테마, 없으면 OS 설정)는 <head>의 ThemeScript가 화면을 그리기 전에 적용한다
 	return (
-		<html lang="ko" data-theme={theme} suppressHydrationWarning>
+		<html lang="ko" data-theme={FALLBACK_THEME} suppressHydrationWarning>
 			<head>
 				<Infra.ThemeScript />
 			</head>

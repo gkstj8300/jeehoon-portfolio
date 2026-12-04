@@ -1,9 +1,16 @@
 import type { Metadata } from 'next'
+import getMarkdownAllPosts from '@/entities/post/api/getMarkdownAllPosts';
 import getMarkdownPost from '@/entities/post/api/getMarkdownPost';
 import PostDetailPage from '@/features/postDetail/ui/PostDetailPage';
 
 interface PostDetailProps {
 	params: Promise<{ slug: string }>;
+}
+
+/** 게시글은 배포 시점에 고정되는 파일이라 모든 글을 빌드 때 미리 그린다 */
+export async function generateStaticParams() {
+	const { postList } = await getMarkdownAllPosts();
+	return postList.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PostDetailProps): Promise<Metadata> {
