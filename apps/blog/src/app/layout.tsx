@@ -1,11 +1,13 @@
 import "@jeehoon/theme";
 import { Layout, Infra, pretendard } from '@jeehoon/ui';
-import { FALLBACK_THEME } from '@jeehoon/utils';
+import { FALLBACK_THEME, url } from '@jeehoon/utils';
 import type { Metadata } from 'next';
 import StandardLayout from '@/shared/ui/layouts/StandardLayout';
 import '@/styles/globals.scss';
 
 export const metadata: Metadata = {
+	// canonical·og:url 같은 상대 주소가 이 도메인 기준의 절대 주소가 된다
+	metadataBase: new URL(url.blog),
 	title: '박지훈 기술 블로그',
 	description:
 		'프론트엔드 개발과 관련된 최신 기술, 개발 경험, 문제 해결 과정을 공유합니다.',

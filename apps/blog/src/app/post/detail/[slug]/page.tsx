@@ -1,4 +1,6 @@
-import type { Metadata } from 'next'
+import { url } from '@jeehoon/utils';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import getMarkdownAllPosts from '@/entities/post/api/getMarkdownAllPosts';
 import getMarkdownPost from '@/entities/post/api/getMarkdownPost';
 import PostDetailPage from '@/features/postDetail/ui/PostDetailPage';
@@ -17,13 +19,20 @@ export async function generateMetadata({ params }: PostDetailProps): Promise<Met
 	const { slug } = await params;
 	const post = await getMarkdownPost(slug);
 
+	if (!post) {
+		notFound();
+	}
+
+	// 상대 주소는 루트 레이아웃의 metadataBase(블로그 도메인)를 기준으로 절대 주소가 된다
+	const postPath = url.postDetail(post.slug);
+
 	return {
 		title: `${post.title} | Baakhan`,
 		description: post.description,
 		keywords: post.mainTag,
-		alternates: { canonical: '/' },
+		alternates: { canonical: postPath },
 		openGraph: {
-			url: `https://baakhan.com/posts/${post.slug}`,
+			url: postPath,
 			type: 'website',
 			siteName: `${post.title} | Baakhan`,
 			title: `${post.title} | Baakhan`,
@@ -50,6 +59,10 @@ export async function generateMetadata({ params }: PostDetailProps): Promise<Met
 export default async function PostDetail({ params }: PostDetailProps) {
 	const { slug } = await params;
 	const post = await getMarkdownPost(slug);
+
+	if (!post) {
+		notFound();
+	}
 
 	return <PostDetailPage {...post} />;
 }
