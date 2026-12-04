@@ -159,6 +159,9 @@ importers:
 
   apps/home:
     dependencies:
+      '@jeehoon/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@jeehoon/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -187,6 +190,9 @@ importers:
       '@types/react-dom':
         specifier: '18'
         version: 18.3.7(@types/react@18.3.28)
+      case-sensitive-paths-webpack-plugin:
+        specifier: 2.4.0
+        version: 2.4.0
       sass:
         specifier: 1.75.0
         version: 1.75.0
@@ -196,6 +202,9 @@ importers:
 
   apps/lab:
     dependencies:
+      '@jeehoon/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@jeehoon/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -224,6 +233,9 @@ importers:
       '@types/react-dom':
         specifier: '18'
         version: 18.3.7(@types/react@18.3.28)
+      case-sensitive-paths-webpack-plugin:
+        specifier: 2.4.0
+        version: 2.4.0
       sass:
         specifier: 1.75.0
         version: 1.75.0
@@ -264,6 +276,9 @@ importers:
       '@types/react-dom':
         specifier: '18'
         version: 18.3.7(@types/react@18.3.28)
+      case-sensitive-paths-webpack-plugin:
+        specifier: 2.4.0
+        version: 2.4.0
       sass:
         specifier: 1.75.0
         version: 1.75.0
@@ -273,6 +288,9 @@ importers:
 
   apps/resume:
     dependencies:
+      '@jeehoon/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@jeehoon/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -301,6 +319,9 @@ importers:
       '@types/react-dom':
         specifier: '18'
         version: 18.3.7(@types/react@18.3.28)
+      case-sensitive-paths-webpack-plugin:
+        specifier: 2.4.0
+        version: 2.4.0
       sass:
         specifier: 1.75.0
         version: 1.75.0

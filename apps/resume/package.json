@@ -11,6 +11,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@jeehoon/hooks": "workspace:*",
     "@jeehoon/theme": "workspace:*",
     "@jeehoon/ui": "workspace:*",
     "@jeehoon/utils": "workspace:*",
@@ -22,6 +23,7 @@
     "@types/node": "20.12.4",
     "@types/react": "18",
     "@types/react-dom": "18",
+    "case-sensitive-paths-webpack-plugin": "2.4.0",
     "sass": "1.75.0",
     "typescript": "5.4.5"
   }

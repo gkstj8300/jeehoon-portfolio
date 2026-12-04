@@ -1,6 +1,7 @@
-import { isObject, toNumeric } from '@jeehoon/utils';
 import { ApplicationError } from './errors/ApplicationError';
 import { AssertionError } from './errors/app/AssertionError';
+import { isObject } from './object';
+import { toNumeric } from './string';
 
 /**
  * Verify that the target is null or undefined.
