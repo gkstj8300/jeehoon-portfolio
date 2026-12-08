@@ -1,12 +1,21 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { profile } from '@/features/portfolio/contents';
 import { calcTotalExperience } from '@/features/portfolio/lib/calcExperience';
 import styles from './Hero.module.scss';
 
+/** 경력 기간을 계산하기 전에 자리를 지키는 값. 빈 문자열이면 줄 높이가 사라져 아래 글자가 들썩인다 */
+const EXPERIENCE_PLACEHOLDER = '\u00A0';
+
 export default function Hero() {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	// 경력 기간은 보는 날짜에 따라 달라진다. 정적 HTML(빌드 시점)에 굳히지 않고 마운트 뒤 브라우저 시각으로 계산한다(About과 같은 방식)
+	const [experience, setExperience] = useState(EXPERIENCE_PLACEHOLDER);
+
+	useEffect(() => {
+		setExperience(calcTotalExperience(profile.careerHistory));
+	}, []);
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -84,7 +93,7 @@ export default function Hero() {
 
 	const stats = profile.stats.map(stat =>
 		stat.key === 'experience'
-			? { ...stat, num: calcTotalExperience(profile.careerHistory) }
+			? { ...stat, num: experience }
 			: stat
 	);
 

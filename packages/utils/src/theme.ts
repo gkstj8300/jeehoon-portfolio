@@ -12,8 +12,8 @@ const LEGACY_STORAGE_KEY = 'theme';
 const THEME_COOKIE_PREFIX = `${THEME_COOKIE_NAME}=`;
 
 /**
- * 저장된 테마가 없을 때 서버가 먼저 그리는 테마.
- * 브라우저에서는 그리기 전에 OS 설정으로 바로잡는다(THEME_INIT_SCRIPT).
+ * 서버가 항상 먼저 그리는 테마. 서버는 쿠키를 읽지 않는다 — 읽으면 페이지를 정적으로 생성할 수 없다.
+ * 브라우저에서는 그리기 전에 저장된 테마, 없으면 OS 설정으로 바로잡는다(THEME_INIT_SCRIPT).
  */
 export const FALLBACK_THEME: Theme = 'light';
 
@@ -54,7 +54,7 @@ export function setThemeCookie(theme: Theme) {
 
 /**
  * 사용자가 고른(쿠키에 저장된) 테마. 고른 적이 없으면 null.
- * 같은 이름의 쿠키가 여럿이면 서버(Next cookies())와 같이 마지막 값을 쓴다.
+ * 같은 이름의 쿠키가 여럿이면 마지막 값을 쓴다(THEME_INIT_SCRIPT와 같은 규칙).
  */
 export function readSavedTheme(): Theme | null {
 	const savedValues = document.cookie
@@ -110,7 +110,7 @@ export function subscribeSystemTheme(onChange: () => void): () => void {
 
 /**
  * 첫 화면을 그리기 전에 실행하는 스크립트(레이아웃 <head>에 인라인으로 넣는다).
- * 서버는 저장된 테마가 없으면 FALLBACK_THEME으로 그리므로, 여기서 OS 설정으로 바로잡아 깜빡임을 막는다.
+ * 서버는 항상 FALLBACK_THEME으로 그리므로, 여기서 저장된 테마(없으면 OS 설정)로 바로잡아 깜빡임을 막는다.
  * 쿠키를 읽는 규칙은 readSavedTheme과 같다(같은 이름이 여럿이면 마지막 값).
  */
 export const THEME_INIT_SCRIPT = [

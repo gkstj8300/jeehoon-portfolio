@@ -1,3 +1,8 @@
+import { url } from '@jeehoon/utils';
+
+/** 블로그 글 주소. slug는 블로그 글 제목의 공백·?·!를 '-'로 바꾼 값이다(blog의 convertToSlug) */
+const blogPostUrl = (slug: string) => `${url.blog}${url.postDetail(slug)}/`;
+
 export type ProjectCategory =
 	| 'samsung'
 	| 'jh'
@@ -152,7 +157,7 @@ export const projects: readonly Project[] = [
 		],
 		links: [
 			{ label: '한국미스미 공식 홈페이지', href: 'https://kr.misumi-ec.com/' },
-			{ label: '회고 블로그', href: 'https://www.baakhan.com/posts/Php,-RxJS%EC%97%90%EC%84%9C-React,-TypeScript%EB%A1%9C%EC%9D%98-%EB%8C%80%EC%A0%84%ED%99%98---%EC%9D%B4%EC%BB%A4%EB%A8%B8%EC%8A%A4-%EB%A6%AC%EB%89%B4%EC%96%BC-%EC%8B%A4%EB%AC%B4-%EA%B2%BD%ED%97%98-2%ED%8E%B8/' },
+			{ label: '회고 블로그', href: blogPostUrl('Php,-RxJS에서-React,-TypeScript로의-대전환---이커머스-리뉴얼-실무-경험-2편') },
 		],
 	},
 	{
@@ -198,7 +203,7 @@ export const projects: readonly Project[] = [
 		],
 		links: [
 			{ label: '내담씨앤씨 공식 홈페이지', href: 'http://ndcc.co.kr/' },
-			{ label: '회고 블로그', href: 'https://www.baakhan.com/posts/%ED%9A%8C%EC%82%AC%EC%9D%98-%EC%96%BC%EA%B5%B4%EC%9D%84-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%9D%BC---IT-%EA%B8%B0%EC%97%85-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80-%EB%A6%AC%EB%89%B4%EC%96%BC%EA%B8%B0/' },
+			{ label: '회고 블로그', href: blogPostUrl('회사의-얼굴을-만드는-일---IT-기업-홈페이지-리뉴얼기') },
 		],
 	},
 	{

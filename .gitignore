@@ -12,6 +12,7 @@ npm-debug.log*
 /src/utils/$path.ts
 .vercel
 .turbo
+*.tsbuildinfo
 
 .claude/*
 docs/*
