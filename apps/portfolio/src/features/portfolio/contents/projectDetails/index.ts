@@ -1,4 +1,5 @@
 import type { ProjectDetail } from './types';
+import { carbonReduction } from './carbon-reduction';
 import { smbEmission } from './smb-emission';
 import { bees } from './bees';
 import { sems } from './sems';
@@ -10,6 +11,7 @@ import { hanwhaCore } from './hanwha-core';
 import { zipboda } from './zipboda';
 
 const all: ProjectDetail[] = [
+	carbonReduction,
 	smbEmission,
 	bees,
 	sems,

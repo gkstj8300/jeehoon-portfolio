@@ -12,7 +12,7 @@ export const profile = {
 		{ company: 'JH Solution', start: '2026-01-01', end: 'present' },
 	],
 	stats: [
-		{ key: 'projects', num: '9+', label: '담당 프로젝트' },
+		{ key: 'projects', num: '10+', label: '담당 프로젝트' },
 		{ key: 'experience', num: 'auto', label: '프론트엔드 경험' },
 		{ key: 'domain', num: 'B2B / B2C', label: '주요 도메인' },
 	],

@@ -51,6 +51,28 @@ export const categoryFilters = [
 
 export const projects: readonly Project[] = [
 	{
+		slug: 'carbon-reduction',
+		kind: 'work',
+		category: 'jh',
+		categoryLabel: 'JH Solution',
+		company: '제이에이치솔루션',
+		title: '수원시 탄소중립 그린도시 감축이행평가 서비스',
+		summary:
+			'감축사업 등록부터 실적 입력·검토·감축량 산정·목표 관리·보고서까지 잇는 공공 서비스 — 화면설계서 기준 구현과 감리 대응, 디자인 시스템·역할별 권한 설계',
+		durationStart: '2026-10',
+		durationEnd: '진행중',
+		thumbnail: '/images/projects/carbon-reduction/home.webp',
+		tags: ['React 19', 'TypeScript', 'Vite', 'TanStack Query', 'React Hook Form', 'Zod', 'Tailwind CSS', 'KRDS', 'Vitest', 'Playwright'],
+		highlights: [
+			'합류 이후 프론트엔드를 단독으로 맡아 홈·사업관리·실적·시민참여·실시간 모니터링·배출량 화면을 화면설계서·피그마 기준으로 구현 — 주요 화면 코드 약 2.4만 줄(93%) 직접 작성',
+			'피그마 디자인 시스템을 KRDS 토큰 위에 공용 컴포넌트 91종으로 구축하고, 화면 이관과 설계서 밖 코드 정리로 디자인 시스템 우회 지점을 931건에서 54건(94%↓)으로 축소',
+			'설계서에서 지운 요소·옛 문구 33항목을 목록으로 남기고 다시 나타나면 품질 게이트가 실패하도록 구성해 감리 대조 결함의 재발을 방지',
+			'역할 v1.15 권한 체계를 프론트·서버에 걸쳐 재구성 — 라우트 가드·접근 거부 화면·공용 역할 목록, 지원부서 조회 전용(서버 쓰기 403)·사업 등록 권한을 API에 적용',
+			'표준 템플릿 안내문을 단위로 읽어 배출량이 1,000배로 저장되던 결함을 찾아 파서를 고치고, 원본 셀 주소를 함께 저장해 값의 출처를 추적',
+			'단위 테스트 파일 250개·E2E 15종 작성, Claude Code 작업 종료 시 도는 품질 게이트에 검사를 추가해 AI 코딩 결과를 검증',
+		],
+	},
+	{
 		slug: 'smb-emission',
 		kind: 'work',
 		category: 'jh',
