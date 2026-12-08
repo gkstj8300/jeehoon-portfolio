@@ -15,7 +15,7 @@ export const skillGroups: readonly SkillGroup[] = [
 		title: '스타일·시각화',
 		items: 'Tailwind CSS, Sass, Styled-components, ECharts, Three.js',
 	},
-	{ title: '테스트', items: 'Vitest, React Testing Library, MSW' },
+	{ title: '테스트', items: 'Vitest, React Testing Library, Playwright, MSW' },
 	{
 		title: 'AI 활용·검증',
 		items: 'Claude Code · Figma MCP · 회귀 테스트 · Chrome 힙 스냅샷',
