@@ -34,7 +34,7 @@ const projectUrl = (slug: string) => `${url.portfolio}/projects/${slug}/`;
 export const projectSection = {
 	eyebrow: '02 · 프로젝트',
 	title: '문제와 해결의 기록.',
-	aside: '대표 프로젝트 4개 · 문제, 판단, 검증을 중심으로',
+	aside: '대표 프로젝트 5개 · 문제, 판단, 검증을 중심으로',
 	groupLabel: '기타 프로젝트 · 제품 개선과 개발 경험',
 } as const;
 
@@ -42,9 +42,43 @@ export const projectSection = {
 export const featuredProjects: readonly ProjectEntry[] = [
 	{
 		ordinal: '01',
+		title: '수원시 탄소중립 그린도시 감축이행평가 서비스',
+		meta: '제이에이치솔루션 · 2026.10 — 진행 중 · FE 1명',
+		defaultOpen: true,
+		featured: {
+			tag: '공공 서비스 · 설계서 기준 품질 관리',
+			problem:
+				'감리에서 화면설계서와 실제 화면을 한 줄씩 대조하는데, 설계서에 없는 요소가 섞여 들어가고 디자인 시스템을 우회한 지점이 931곳 남아 있었습니다.',
+			solution:
+				'화면을 공용 컴포넌트로 옮기고 설계서 밖 코드를 걷어 냈으며, 지운 요소 목록과 우회 기준선을 품질 게이트에 넣어 다시 늘지 않게 했습니다.',
+			outcomeLabel: '디자인 시스템 우회',
+			outcome: '931 → 54건',
+			outcomeNote: '94% 감소 · 공용 컴포넌트 91종',
+			href: projectUrl('carbon-reduction'),
+		},
+		stack: 'React 19 · TypeScript · Vite · TanStack Query · React Hook Form · Zod · Tailwind · KRDS · Vitest · Playwright',
+		blocks: [
+			{
+				heading: '담당 범위와 기술적 판단',
+				items: [
+					'합류 이후 프론트엔드를 단독으로 맡아 홈·사업관리·실적·시민참여·실시간 모니터링·배출량 화면을 **화면설계서·피그마 기준**으로 구현하고, 주요 화면 코드의 **93%(약 2.4만 줄)**를 직접 작성했습니다.',
+					'역할 v1.15 권한 체계를 **프론트와 서버에 걸쳐 재구성**했습니다. 라우트 가드·접근 거부 화면·공용 역할 목록으로 권한 판단을 화면 밖에 두고, 지원부서 조회 전용(쓰기 403)과 사업 등록 권한을 서버 API에도 적용했습니다.',
+					'표준 템플릿의 안내문을 단위로 읽어 **배출량이 1,000배로 저장되던 결함**을 찾아 파서를 고치고, 원본 셀 주소를 함께 저장해 값의 출처를 추적할 수 있게 했습니다.',
+				],
+			},
+			{
+				heading: 'AI 활용과 검증',
+				items: [
+					'Claude Code·Codex가 함께 읽는 **에이전트 지침**을 작성하고 작업별 규칙 8종을 적용했습니다. 반복되는 실수는 검사 스크립트로 만들어 **Claude Code 작업이 끝날 때 도는 품질 게이트**에 넣었습니다.',
+					'단위 테스트 파일 **250개**와 E2E 15종을 작성했습니다.',
+				],
+			},
+		],
+	},
+	{
+		ordinal: '02',
 		title: 'AIoT 오염물질 배출 관리 시스템',
 		meta: '제이에이치솔루션 · 2026.08 — 진행 중 · FE 1명 / 전체 3명',
-		defaultOpen: true,
 		featured: {
 			tag: '데이터 신뢰성 · AI 개발 품질 관리',
 			problem:
@@ -75,7 +109,7 @@ export const featuredProjects: readonly ProjectEntry[] = [
 		],
 	},
 	{
-		ordinal: '02',
+		ordinal: '03',
 		title: '삼성물산 BEES 스마트빌딩 통합 에너지·환경 관제 플랫폼',
 		meta: '제이에이치솔루션 · 2026.03 — 2026.07 · 프론트엔드 1명 / 전체 6명',
 		featured: {
@@ -108,7 +142,7 @@ export const featuredProjects: readonly ProjectEntry[] = [
 		],
 	},
 	{
-		ordinal: '03',
+		ordinal: '04',
 		title: '한국미스미 커머스 플랫폼 React / Next.js 마이그레이션',
 		meta: '내담씨앤씨 · 2024.04 — 2025.03 · 프론트엔드 3명 / 전체 6명',
 		featured: {
@@ -135,7 +169,7 @@ export const featuredProjects: readonly ProjectEntry[] = [
 		],
 	},
 	{
-		ordinal: '04',
+		ordinal: '05',
 		title: '한국미스미 데이터 기반 UI / UX 개선 및 운영',
 		meta: '내담씨앤씨 · 2023.04 — 2024.04 · 프론트엔드 2명 / 전체 3명',
 		featured: {
@@ -166,7 +200,7 @@ export const featuredProjects: readonly ProjectEntry[] = [
 
 export const otherProjects: readonly ProjectEntry[] = [
 	{
-		ordinal: '05',
+		ordinal: '06',
 		title: '삼성물산 연돌 상태 모니터링 시스템 · SEMS',
 		meta: '2026.01 — 2026.03 · 프론트엔드 1명 / 전체 5명',
 		stack: 'React · TypeScript · Vite · TanStack Query · Zustand · ECharts',
@@ -180,7 +214,7 @@ export const otherProjects: readonly ProjectEntry[] = [
 		],
 	},
 	{
-		ordinal: '06',
+		ordinal: '07',
 		title: 'JH Solution 기업 홈페이지 리뉴얼',
 		meta: '2026.01 — 2026.03 · 프론트엔드 1명 / 전체 3명',
 		stack: 'Gatsby · React · CSS Modules · GraphQL · AWS S3 · CloudFront',
@@ -193,7 +227,7 @@ export const otherProjects: readonly ProjectEntry[] = [
 		],
 	},
 	{
-		ordinal: '07',
+		ordinal: '08',
 		title: '내담씨앤씨 홈페이지 리뉴얼',
 		meta: '2022.12 — 2023.03 · 전체 3명',
 		blocks: [
@@ -205,7 +239,7 @@ export const otherProjects: readonly ProjectEntry[] = [
 		],
 	},
 	{
-		ordinal: '08',
+		ordinal: '09',
 		title: '한화생명 코어 시스템 구축',
 		meta: '2022.05 — 2022.12 · 전체 2명',
 		blocks: [

@@ -18,8 +18,8 @@ export const careers: readonly CareerEntry[] = [
 		company: '제이에이치솔루션',
 		period: '2026.01 — 현재',
 		role: '개발본부 · 대리',
-		summary: '스마트빌딩과 산업용 IoT 서비스의 프론트엔드 설계·개발 및 서버 연동.',
-		chips: ['실시간 데이터', '관제 플랫폼', '장애 대응'],
+		summary: '스마트빌딩·산업용 IoT·공공 탄소중립 서비스의 프론트엔드 설계·개발 및 서버 연동.',
+		chips: ['실시간 데이터', '관제 플랫폼', '공공 서비스', '장애 대응'],
 	},
 	{
 		company: '내담씨앤씨',
